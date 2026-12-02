@@ -1,0 +1,10 @@
+# Normaliza los finales de línea de los ficheros de texto
+* text=auto
+
+# Scripts de Linux: siempre LF (si no, fallan en Linux con "bad interpreter")
+mvnw text eol=lf
+*.sh text eol=lf
+
+# Scripts de Windows: siempre CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
