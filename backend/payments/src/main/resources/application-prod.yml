@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/store
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://authorization:9000/oauth2/jwks
+      client:
+        provider:
+          payments-service:
+            token-uri: http://authorization:9000/oauth2/token
+urls:
+  orders: http://orders:8096

@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
+      client:
+        provider:
+          payments-service:
+            token-uri: http://localhost:9000/oauth2/token
+urls:
+  orders: http://localhost:8096

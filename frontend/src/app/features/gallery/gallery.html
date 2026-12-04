@@ -4,32 +4,42 @@
     <div class="relative h-64 sm:h-80 md:h-112.5 overflow-hidden rounded-lg">
         <!-- Item 1 -->
         <div class="hidden duration-1000 ease-in-out" data-carousel-item>
+            <img [src]="products()[17]?.photos[0].url" alt="" aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70">
             <img [src]="products()[17]?.photos[0].url" (click)="detail(products()[17])"
-                class="absolute block max-h-full max-w-[85%] md:max-w-2/3 w-auto h-auto object-contain -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 cursor-pointer"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-auto max-w-full object-contain cursor-pointer"
                 [alt]="products()[17]?.name">
         </div>
         <!-- Item 2 -->
         <div class="hidden duration-1000 ease-in-out" data-carousel-item="active">
+            <img [src]="products()[1]?.photos[0].url" alt="" aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70">
             <img [src]="products()[1]?.photos[0].url" (click)="detail(products()[1])"
-                class="absolute block max-h-full max-w-[85%] md:max-w-2/3 w-auto h-auto object-contain -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 cursor-pointer"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-auto max-w-full object-contain cursor-pointer"
                 [alt]="products()[1]?.name">
         </div>
         <!-- Item 3 -->
         <div class="hidden duration-1000 ease-in-out" data-carousel-item>
+            <img [src]="products()[11]?.photos[0].url" alt="" aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70">
             <img [src]="products()[11]?.photos[0].url" (click)="detail(products()[11])"
-                class="absolute block max-h-full max-w-[85%] md:max-w-2/3 w-auto h-auto object-contain -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 cursor-pointer"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-auto max-w-full object-contain cursor-pointer"
                 [alt]="products()[11]?.name">
         </div>
         <!-- Item 4 -->
         <div class="hidden duration-1000 ease-in-out" data-carousel-item>
+            <img [src]="products()[8]?.photos[0].url" alt="" aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70">
             <img [src]="products()[8]?.photos[0].url" (click)="detail(products()[8])"
-                class="absolute block max-h-full max-w-[85%] md:max-w-2/3 w-auto h-auto object-contain -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 cursor-pointer"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-auto max-w-full object-contain cursor-pointer"
                 [alt]="products()[8]?.name">
         </div>
         <!-- Item 5 -->
         <div class="hidden duration-1000 ease-in-out" data-carousel-item>
+            <img [src]="products()[4]?.photos[0].url" alt="" aria-hidden="true"
+                class="hidden md:block absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70">
             <img [src]="products()[4]?.photos[0].url" (click)="detail(products()[4])"
-                class="absolute block max-h-full max-w-[85%] md:max-w-2/3 w-auto h-auto object-contain -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 cursor-pointer"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full w-auto max-w-full object-contain cursor-pointer"
                 [alt]="products()[4]?.name">
         </div>
     </div>

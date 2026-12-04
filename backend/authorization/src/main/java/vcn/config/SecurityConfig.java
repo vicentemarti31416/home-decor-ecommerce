@@ -66,6 +66,9 @@ public class SecurityConfig {
     @Value("${PAYMENTS_SECRET}")
     private String paymentsSecret;
 
+    @Value("${urls.public-url}")
+    private String publicUrl;
+
     @Bean
     @Order(1)
     SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -115,15 +118,15 @@ public class SecurityConfig {
     }
 
     @Bean
-    RegisteredClientRepository registeredClientRepository() {
+    RegisteredClientRepository registeredClientRepository(PasswordEncoder passwordEncoder) {
         RegisteredClient oidcClient = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId(clientId)
-                .clientSecret("{bcrypt}" + clientSecret)
+                .clientSecret(passwordEncoder.encode(clientSecret))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
                 .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
-                .redirectUri("http://127.0.0.1:8090/login/oauth2/code/gateway")
-                .postLogoutRedirectUri("http://127.0.0.1:8090/logged-out")
+                .redirectUri(publicUrl + "/login/oauth2/code/gateway")
+                .postLogoutRedirectUri(publicUrl + "/logged-out")
                 .scope(OidcScopes.OPENID)
                 .scope(OidcScopes.PROFILE)
                 .clientSettings(ClientSettings.builder()
@@ -134,7 +137,7 @@ public class SecurityConfig {
 
         RegisteredClient paymentsService = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId(paymentsId)
-                .clientSecret("{bcrypt}" + paymentsSecret)
+                .clientSecret(passwordEncoder.encode(paymentsSecret))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
                 .scope("internal")

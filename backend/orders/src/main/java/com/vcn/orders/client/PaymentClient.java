@@ -1,6 +1,7 @@
 package com.vcn.orders.client;
 
 import com.vcn.orders.model.IntentRequest;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
@@ -8,6 +9,12 @@ import org.springframework.web.client.RestClient;
 
 @Component
 public class PaymentClient {
+
+    @Value("${urls.payments}")
+    private String paymentsUrl;
+
+    @Value("${urls.products}")
+    private String productsUrl;
 
     private final RestClient restClient;
 
@@ -18,7 +25,7 @@ public class PaymentClient {
     public String intentPayment(IntentRequest intentRequest, Jwt jwt) {
         return restClient
                 .post()
-                .uri("http://localhost:8097/payments/restclient/intent-payment")
+                .uri(paymentsUrl + "/payments/restclient/intent-payment")
                 .headers(httpHeaders -> httpHeaders.setBearerAuth(jwt.getTokenValue()))
                 .body(intentRequest)
                 .retrieve()

@@ -15,6 +15,7 @@ import { Reset } from './features/reset/reset';
 import { Email } from './features/email/email';
 import { Rating } from './features/rating/rating';
 import { Reviews } from './features/reviews/reviews';
+import { Activate } from './features/activate/activate';
 
 export const routes: Routes = [
     {
@@ -38,7 +39,8 @@ export const routes: Routes = [
         children: [
             { path: 'register', component: Register },
             { path: 'email', component: Email },
-            { path: 'reset', component: Reset }
+            { path: 'reset', component: Reset },
+            { path: 'activate', component: Activate}
         ]
     },
     { path: '**', redirectTo: '' }

@@ -58,10 +58,6 @@ public class UserController {
     @GetMapping("/enable")
     public ResponseEntity<?> enableEmail(@RequestParam @NotBlank String token) {
         userService.enableEmail(token);
-        // El motivo del Map es evitar crear una clase DTO para una respuesta de un solo campo.
-        // Si devolvieras el String pelado, Spring respondería Cuenta activada correctamente como text/plain,
-        // que es incómodo de consumir desde Angular: tendrías que configurar responseType: 'text'
-        // en el HttpClient en lugar del parseo JSON por defecto que devuelve de esta manera.
         return ResponseEntity.ok(Map.of("message", "Cuenta activada correctamente"));
     }
 

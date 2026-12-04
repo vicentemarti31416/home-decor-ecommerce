@@ -1,8 +1,25 @@
 services:
+  # ==================== INFRAESTRUCTURA ====================
   kafka:
     image: apache/kafka:latest
+    container_name: store-kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
     ports:
       - "9092:9092"
+
   mariadb:
     image: mariadb:10.11
     container_name: store-mariadb
@@ -16,7 +33,8 @@ services:
       - "3306:3306"
     volumes:
       - mariadb-data:/var/lib/mysql
-      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+      - ./Docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: store-rabbitmq
@@ -29,11 +47,12 @@ services:
       - "15672:15672"   # panel web
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
+
   stripe-cli:
     image: stripe/stripe-cli:latest
     container_name: store-stripe-cli
     restart: unless-stopped
-    command: listen --events payment_intent.succeeded,payment_intent.payment_failed --forward-to host.docker.internal:8090/api/payments/webhook
+    command: listen --events payment_intent.succeeded,payment_intent.payment_failed --forward-to http://host.docker.internal:8090/api/payments/webhook
     volumes:
       - ${USERPROFILE}/.stripe:/root/.config/stripe
 
@@ -49,6 +68,136 @@ services:
       - "8081:80"
     depends_on:
       - mariadb
+
+  # ==================== MICROSERVICIOS ====================
+  authorization:
+    build: ./backend/authorization
+    image: vcn/authorization
+    container_name: store-authorization
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CLIENT_ID: ${CLIENT_ID}
+      CLIENT_SECRET: ${CLIENT_SECRET}
+      PAYMENTS_ID: ${PAYMENTS_ID}
+      PAYMENTS_SECRET: ${PAYMENTS_SECRET}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      PUBLIC_URL: ${PUBLIC_URL}
+    ports:
+      - "9000:9000"
+    depends_on:
+      - mariadb
+
+  gateway:
+    build: ./backend/gateway
+    image: vcn/gateway
+    container_name: store-gateway
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CLIENT_ID: ${CLIENT_ID}
+      CLIENT_SECRET: ${CLIENT_SECRET}
+      PUBLIC_URL: ${PUBLIC_URL}
+      AUTH_SERVER_PUBLIC_URL: ${AUTH_SERVER_PUBLIC_URL}
+      FRONTEND_URL: ${FRONTEND_URL}
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: DEBUG
+    ports:
+      - "8090:8090"
+    depends_on:
+      - authorization
+
+  chat:
+    build: ./backend/chat
+    image: vcn/chat
+    container_name: store-chat
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      ADMIN: ${ADMIN}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      SPRING_RABBITMQ_USERNAME: ${SPRING_RABBITMQ_USERNAME}
+      SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD}
+    depends_on:
+      - mariadb
+      - rabbitmq
+
+  mail:
+    build: ./backend/mail
+    image: vcn/mail
+    container_name: store-mail
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      EMAIL_SENDER: ${EMAIL_SENDER}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD}
+      EMAIL_FROM: ${EMAIL_FROM}
+      SPRING_RABBITMQ_USERNAME: ${SPRING_RABBITMQ_USERNAME}
+      SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD}
+    depends_on:
+      - rabbitmq
+
+  orders:
+    build: ./backend/orders
+    image: vcn/orders
+    container_name: store-orders
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      SPRING_RABBITMQ_USERNAME: ${SPRING_RABBITMQ_USERNAME}
+      SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD}
+    depends_on:
+      - mariadb
+      - rabbitmq
+      - kafka
+
+  payments:
+    build: ./backend/payments
+    image: vcn/payments
+    container_name: store-payments
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      PAYMENTS_ID: ${PAYMENTS_ID}
+      PAYMENTS_SECRET: ${PAYMENTS_SECRET}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      - mariadb
+
+  products:
+    build: ./backend/products
+    image: vcn/products
+    container_name: store-products
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CLOUDINARY_URL: ${CLOUDINARY_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      - mariadb
+      - kafka
+
+  users:
+    build: ./backend/users
+    image: vcn/users
+    container_name: store-users
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      SPRING_RABBITMQ_USERNAME: ${SPRING_RABBITMQ_USERNAME}
+      SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD}
+    depends_on:
+      - mariadb
+      - rabbitmq
 
 volumes:
   mariadb-data:

@@ -3,8 +3,8 @@ package com.vcn.products.service;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import com.vcn.products.repository.PhotoRepository;
-import io.github.cdimascio.dotenv.Dotenv;
 import org.jspecify.annotations.NonNull;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,8 +19,7 @@ import com.cloudinary.*;
 @Service
 public class ImageUploadService {
 
-    Dotenv dotenv = Dotenv.configure().directory("products").load();
-    Cloudinary cloudinary = new Cloudinary(dotenv.get("CLOUDINARY_URL"));
+    private final Cloudinary cloudinary;
     Map options = ObjectUtils.asMap(
             "use_filename", true,
             "unique_filename", true,
@@ -29,8 +28,9 @@ public class ImageUploadService {
 
     private final PhotoRepository photoRepository;
 
-    public ImageUploadService(PhotoRepository photoRepository) {
+    public ImageUploadService(PhotoRepository photoRepository, @Value("${cloudinary.url}") String cloudinaryUrl) {
         this.photoRepository = photoRepository;
+        this.cloudinary = new Cloudinary(cloudinaryUrl);
     }
 
     public Map<String, String> uploadImage(@NonNull MultipartFile file) {

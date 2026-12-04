@@ -3,6 +3,7 @@ package com.vcn.orders.client;
 import com.vcn.orders.exception.NotFoundException;
 import com.vcn.orders.model.ProductRecord;
 import com.vcn.orders.model.ProductResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -14,6 +15,12 @@ import java.util.List;
 @Component
 public class ProductClient {
 
+    @Value("${urls.payments}")
+    private String paymentsUrl;
+
+    @Value("${urls.products}")
+    private String productsUrl;
+
     private final RestClient restClient;
 
     public ProductClient(RestClient restClient) {
@@ -24,7 +31,7 @@ public class ProductClient {
         String token = jwt.getTokenValue();
         return restClient
                 .get()
-                .uri("http://localhost:8095/products/restclient/{id}", id)
+                .uri(productsUrl + "/products/restclient/{id}", id)
                 .headers(httpHeaders -> httpHeaders.setBearerAuth(token))
                 .retrieve()
                 .onStatus(httpStatusCode -> httpStatusCode.value() == 404, (request, response) -> {
@@ -44,7 +51,7 @@ public class ProductClient {
     public List<ProductResponse> findProductsById(List<Long> ids, Jwt jwt) {
         return restClient
                 .post()
-                .uri("http://localhost:8095/products/restclient/product-response")
+                .uri(productsUrl + "/products/restclient/product-response")
                 .headers(httpHeaders -> httpHeaders.setBearerAuth(jwt.getTokenValue()))
                 .body(ids)
                 .retrieve()

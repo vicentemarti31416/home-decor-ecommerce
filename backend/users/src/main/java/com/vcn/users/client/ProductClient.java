@@ -1,6 +1,7 @@
 package com.vcn.users.client;
 
 import com.vcn.users.exception.NotFoundException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
@@ -8,6 +9,9 @@ import org.springframework.web.client.RestClient;
 
 @Component
 public class ProductClient {
+
+    @Value("${urls.products}")
+    private String productsUrl;
 
     private final RestClient restClient;
 
@@ -18,7 +22,7 @@ public class ProductClient {
     public void findProductById(Long productId, Jwt jwt) {
         restClient
                 .get()
-                .uri("http://localhost:8095/products/restclient/{id}", productId)
+                .uri(productsUrl + "/products/restclient/{id}", productId)
                 .headers(httpHeaders -> httpHeaders.setBearerAuth(jwt.getTokenValue()))
                 .retrieve()
                 .onStatus(httpStatusCode -> httpStatusCode.value() == 404, (request, response) -> {

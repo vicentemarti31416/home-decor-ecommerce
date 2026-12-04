@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/store
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+  kafka:
+    bootstrap-servers: kafka:29092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://authorization:9000/oauth2/jwks
+urls:
+  payments: http://payments:8097
+  products: http://products:8095

@@ -1,0 +1,32 @@
+server:
+  port: 8100
+
+spring:
+  profiles:
+    default: dev
+  application:
+    name: mail
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  rabbitmq:
+    username: ${SPRING_RABBITMQ_USERNAME}
+    password: ${SPRING_RABBITMQ_PASSWORD}
+
+email:
+  sender: ${EMAIL_SENDER}
+  password: ${EMAIL_PASSWORD}
+  from: ${EMAIL_FROM}
+
+rabbitmq:
+  queue:
+    orders:
+      order_confirmation: order_confirmation
+    users-enable_account: enable_account
+    users-reset_password: reset_password
+    users-password_changed: password_changed

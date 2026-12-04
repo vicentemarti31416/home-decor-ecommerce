@@ -4,6 +4,8 @@ server:
     max-initial-line-length: 16384
     max-header-size: 16384
 spring:
+  profiles:
+    default: dev
   application:
     name: gateway
   cloud:
@@ -19,6 +21,7 @@ spring:
               - "http://127.0.0.1:4200"
               - "http://localhost:8090"
               - "http://127.0.0.1:8090"
+              - "${urls.public-url}"
             allowedHeaders:
               - '*'
             allowedMethods:
@@ -32,64 +35,59 @@ spring:
 
       routes:
         - id: route5
-          uri: http://localhost:8095/
+          uri: ${urls.products}
           predicates:
             - Path=/api/products/**,/api/ratings/**
           filters:
             - TokenRelay=
             - StripPrefix=1
         - id: route6
-          uri: http://localhost:8096/
+          uri: ${urls.orders}
           predicates:
             - Path=/api/orders/**
           filters:
             - TokenRelay=
             - StripPrefix=1
         - id: route7
-          uri: http://localhost:8097/
+          uri: ${urls.payments}
           predicates:
             - Path=/api/payments/**
           filters:
             - TokenRelay=
             - StripPrefix=1
-        - id: route8
-          uri: http://localhost:8098/
-          predicates:
-            - Path=/api/clients/register
-          filters:
-            - StripPrefix=1
-            - RemoveRequestHeader=Authorization
         - id: route9
-          uri: http://localhost:8099
+          uri: ${urls.users}
           predicates:
             - Path=/api/users/**
           filters:
             - TokenRelay=
             - StripPrefix=1
         - id: route10
-          uri: http://localhost:8100
+          uri: ${urls.mail}
           predicates:
             - Path=/api/mail/**
           filters:
             - TokenRelay=
             - StripPrefix=1
         - id: chat-api
-          uri: http://localhost:8111
+          uri: ${urls.chat}
           predicates:
             - Path=/api/chat/**,/api/messages/**, /api/participants/**
           filters:
             - TokenRelay=
 
         - id: chat-ws
-          uri: http://localhost:8111
+          uri: ${urls.chat}
           predicates:
             - Path=/ws/**
           filters:
             - TokenRelay=
         - id: angular
-          uri: http://localhost:4200/
+          uri: ${urls.frontend}
           predicates:
             - Path=/**
+          filters:
+            - SetRequestHostHeader=localhost
   security:
     oauth2:
       client:
@@ -100,21 +98,13 @@ spring:
             client-secret: ${CLIENT_SECRET}
             scope: openid, profile
             authorization-grant-type: authorization_code
-            redirect-uri: http://127.0.0.1:8090/login/oauth2/code/gateway
+            redirect-uri: ${urls.public-url}/login/oauth2/code/gateway
         provider:
           spring:
-            authorization-uri: http://localhost:9000/oauth2/authorize
-            token-uri: http://localhost:9000/oauth2/token
-            jwk-set-uri: http://localhost:9000/oauth2/jwks
-            user-info-uri: http://localhost:9000/userinfo
+            # La abre el NAVEGADOR
+            authorization-uri: ${urls.auth-server-public}/oauth2/authorize
+            # Las llama el GATEWAY por dentro
+            token-uri: ${urls.auth-server}/oauth2/token
+            jwk-set-uri: ${urls.auth-server}/oauth2/jwks
+            user-info-uri: ${urls.auth-server}/userinfo
             user-name-attribute: sub
-#logging:
-  #level:
-    #org.springframework.cloud.gateway: TRACE
-    #org.springframework.security: DEBUG
-    #org.springframework.security.oauth2.client.oidc.web.server.logout: TRACE
-    #org.springframework.web.reactive: DEBUG
-    #org.springframework.security.oauth2.client: TRACE
-    #org.springframework.web.reactive.function.client: DEBUG
-    #reactor.netty.http.client: DEBUG
-    #reactor.netty.http.client.HttpClient: DEBUG

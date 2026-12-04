@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/store
+  kafka:
+    bootstrap-servers: kafka:29092
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://authorization:9000/oauth2/jwks
+urls:
+  users: http://users:8099

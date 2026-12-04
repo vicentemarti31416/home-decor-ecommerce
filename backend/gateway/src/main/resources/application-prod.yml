@@ -1,0 +1,11 @@
+urls:
+  public-url: ${PUBLIC_URL}
+  auth-server: http://authorization:9000
+  auth-server-public: ${AUTH_SERVER_PUBLIC_URL}
+  products: http://products:8095
+  orders: http://orders:8096
+  payments: http://payments:8097
+  users: http://users:8099
+  mail: http://mail:8100
+  chat: http://chat:8111
+  frontend: ${FRONTEND_URL:http://frontend:80}

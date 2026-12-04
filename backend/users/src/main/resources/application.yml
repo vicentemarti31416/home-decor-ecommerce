@@ -1,0 +1,35 @@
+server:
+  port: 8099
+
+spring:
+  profiles:
+    default: dev
+  application:
+    name: users
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect:
+          version: 10.11
+  session:
+    jdbc:
+      table-name: spring_session
+  rabbitmq:
+    username: ${SPRING_RABBITMQ_USERNAME}
+    password: ${SPRING_RABBITMQ_PASSWORD}
+
+rabbitmq:
+  queue:
+    users-enable_account: enable_account
+    users-reset_password: reset_password
+    users-password_changed: password_changed
+    users-create_participant: create_participant

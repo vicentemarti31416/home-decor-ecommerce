@@ -7,6 +7,7 @@ import com.vcn.users.model.*;
 import com.vcn.users.publisher.Publisher;
 import com.vcn.users.repository.SecurityTokenRepository;
 import com.vcn.users.repository.UserRepository;
+import lombok.ToString;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
