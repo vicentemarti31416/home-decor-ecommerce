@@ -61,7 +61,7 @@ public class SecurityConfig {
 	@Bean
 	ServerLogoutSuccessHandler logoutSuccessHandler(ReactiveClientRegistrationRepository repository) {
 	       OidcClientInitiatedServerLogoutSuccessHandler oidcLogoutSuccessHandler = new OidcClientInitiatedServerLogoutSuccessHandler(repository);
-		   oidcLogoutSuccessHandler.setPostLogoutRedirectUri("http://127.0.0.1:8090/logged-out");
+		   oidcLogoutSuccessHandler.setPostLogoutRedirectUri("{baseUrl}/logged-out");
 	       return oidcLogoutSuccessHandler;
 	}
 

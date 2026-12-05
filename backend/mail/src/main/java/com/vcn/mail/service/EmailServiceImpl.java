@@ -31,6 +31,9 @@ public class EmailServiceImpl implements EmailService {
     @Value("${email.from}")
     private String from;
 
+    @Value("${urls.public-url}")
+    private String publicUrl;
+
     private final JavaMailSender mailSender;
     private final TemplateEngine templateEngine;
 
@@ -87,6 +90,7 @@ public class EmailServiceImpl implements EmailService {
         try {
             Context context = new Context();
             context.setVariable("emailConfirmationToken", token);
+            context.setVariable("publicUrl", publicUrl);
             String htmlContent = templateEngine.process("email-confirmation", context);
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");

@@ -48,6 +48,7 @@ services:
       - rabbitmq-data:/var/lib/rabbitmq
 
   stripe-cli:
+    profiles: ["local"]
     image: stripe/stripe-cli:latest
     container_name: store-stripe-cli
     restart: unless-stopped
@@ -56,6 +57,7 @@ services:
       - ${USERPROFILE}/.stripe:/root/.config/stripe
 
   phpmyadmin:
+    profiles: ["local"]
     image: phpmyadmin:latest
     container_name: store-phpmyadmin
     restart: unless-stopped
@@ -134,6 +136,7 @@ services:
       EMAIL_FROM: ${EMAIL_FROM}
       SPRING_RABBITMQ_USERNAME: ${SPRING_RABBITMQ_USERNAME}
       SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD}
+      PUBLIC_URL: ${PUBLIC_URL}
     depends_on:
       - rabbitmq
 

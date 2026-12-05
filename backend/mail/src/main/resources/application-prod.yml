@@ -2,3 +2,5 @@ spring:
   rabbitmq:
     host: rabbitmq
     port: 5672
+urls:
+  public-url: ${PUBLIC_URL}
