@@ -4,3 +4,5 @@ spring:
     port: 5672
 urls:
   public-url: ${PUBLIC_URL}
+server:
+  forward-headers-strategy: framework

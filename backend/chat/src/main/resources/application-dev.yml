@@ -9,3 +9,5 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: http://localhost:9000/oauth2/jwks
+urls:
+  public-url: http://127.0.0.1:8090
