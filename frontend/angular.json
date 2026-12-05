@@ -57,7 +57,9 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "proxyConfig": "proxy.config.json",
-            "host": "127.0.0.1"
+            "allowedHosts": [
+              "host.docker.internal"
+            ]
           },
           "configurations": {
             "production": {
