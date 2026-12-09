@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" width="1440" height="800" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1e2640"/></pattern>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c83f2"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4fcf86"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f2c14e"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ec6cb9"/></marker>
+</defs>
+<rect width="1440" height="800" rx="16" fill="#0f1424"/><rect width="1440" height="800" rx="16" fill="url(#dots)"/>
+<text x="60" y="72" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">Home Decor Ecommerce</text>
+<text x="60" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa3b8">Arquitectura de microservicios · Spring Boot 4 + Angular · Docker · Kubernetes</text>
+<rect x="60" y="400" width="250" height="112" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="60" y="400" width="250" height="4" rx="2" fill="#7c83f2"/>
+<circle cx="86" cy="438" r="6" fill="#7c83f2"/>
+<text x="102" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Navegador</text>
+<text x="82" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Angular · Signals</text>
+<text x="82" y="494" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Tailwind CSS</text>
+<rect x="370" y="195" width="270" height="112" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="370" y="195" width="270" height="4" rx="2" fill="#7c83f2"/>
+<circle cx="396" cy="233" r="6" fill="#7c83f2"/>
+<text x="412" y="239" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Auth Server</text>
+<rect x="568" y="223" width="56" height="22" rx="11" fill="#7c83f2" fill-opacity="0.2"/>
+<text x="596.0" y="239" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7c83f2">:9000</text>
+<text x="392" y="267" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">OAuth2 · JWT</text>
+<text x="392" y="289" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">client_credentials (M2M)</text>
+<rect x="370" y="400" width="270" height="112" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="370" y="400" width="270" height="4" rx="2" fill="#7c83f2"/>
+<circle cx="396" cy="438" r="6" fill="#7c83f2"/>
+<text x="412" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">API Gateway</text>
+<rect x="568" y="428" width="56" height="22" rx="11" fill="#7c83f2" fill-opacity="0.2"/>
+<text x="596.0" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7c83f2">:8090</text>
+<text x="392" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">BFF · TokenRelay</text>
+<text x="392" y="494" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">CSRF · Spring Session</text>
+<rect x="370" y="605" width="270" height="92" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="370" y="605" width="270" height="4" rx="2" fill="#7c83f2"/>
+<circle cx="396" cy="643" r="6" fill="#7c83f2"/>
+<text x="412" y="649" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Frontend</text>
+<rect x="584" y="633" width="40" height="22" rx="11" fill="#7c83f2" fill-opacity="0.2"/>
+<text x="604.0" y="649" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7c83f2">:80</text>
+<text x="392" y="677" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Angular compilado · Nginx</text>
+<line x1="312" y1="456" x2="366" y2="456" stroke="#7c83f2" stroke-width="2" marker-end="url(#ai)"/>
+<text x="339" y="446" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#7c83f2" text-anchor="middle">SESSION</text>
+<line x1="505" y1="398" x2="505" y2="311" stroke="#7c83f2" stroke-width="2" marker-end="url(#ai)"/>
+<text x="515" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#7c83f2" text-anchor="start">OAuth2 login</text>
+<line x1="505" y1="514" x2="505" y2="601" stroke="#7c83f2" stroke-width="2" marker-end="url(#ai)"/>
+<text x="515" y="562" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#7c83f2" text-anchor="start">estáticos</text>
+<line x1="642" y1="456" x2="686" y2="456" stroke="#4fcf86" stroke-width="2" marker-end="url(#ag)"/>
+<text x="664" y="446" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#4fcf86" text-anchor="middle">JWT</text>
+<rect x="690" y="170" width="446" height="525" rx="14" fill="none" stroke="#2c3550" stroke-dasharray="6 6"/>
+<text x="710" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#4fcf86">MICROSERVICIOS · JAVA 21</text>
+<rect x="710" y="225" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="710" y="225" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="730" y="265" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Products</text>
+<rect x="837" y="249" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="865.0" y="265" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8095</text>
+<text x="730" y="309" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Catálogo y reseñas</text>
+<text x="730" y="331" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Consume update-stock</text>
+<rect x="921" y="225" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="921" y="225" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="941" y="265" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Orders</text>
+<rect x="1048" y="249" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="1076.0" y="265" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8096</text>
+<text x="941" y="309" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Carrito y pedidos</text>
+<text x="941" y="331" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Publica update-stock</text>
+<rect x="710" y="380" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="710" y="380" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="730" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Payments</text>
+<rect x="837" y="404" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="865.0" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8097</text>
+<text x="730" y="464" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Stripe y webhooks</text>
+<rect x="921" y="380" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="921" y="380" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="941" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Users</text>
+<rect x="1048" y="404" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="1076.0" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8099</text>
+<text x="941" y="464" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Registro y perfil</text>
+<rect x="710" y="535" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="710" y="535" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="730" y="575" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Mail</text>
+<rect x="837" y="559" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="865.0" y="575" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8100</text>
+<text x="730" y="619" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Thymeleaf y SMTP</text>
+<rect x="921" y="535" width="195" height="138" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="921" y="535" width="4" height="138" rx="2" fill="#4fcf86"/>
+<text x="941" y="575" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Chat</text>
+<rect x="1048" y="559" width="56" height="22" rx="11" fill="#4fcf86" fill-opacity="0.2"/>
+<text x="1076.0" y="575" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4fcf86">:8111</text>
+<text x="941" y="619" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">WebSocket · STOMP</text>
+<text x="1180" y="195" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#f2c14e">INFRAESTRUCTURA</text>
+<rect x="1180" y="210" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="210" width="4" height="64" rx="2" fill="#f2c14e"/>
+<text x="1200" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">MariaDB</text>
+<text x="1200" y="260" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Base de datos</text>
+<line x1="1138" y1="242" x2="1176" y2="242" stroke="#f2c14e" stroke-width="2" marker-end="url(#ay)"/>
+<rect x="1180" y="286" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="286" width="4" height="64" rx="2" fill="#f2c14e"/>
+<text x="1200" y="314" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">RabbitMQ</text>
+<text x="1200" y="336" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Colas de correo</text>
+<line x1="1138" y1="318" x2="1176" y2="318" stroke="#f2c14e" stroke-width="2" marker-end="url(#ay)"/>
+<rect x="1180" y="362" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="362" width="4" height="64" rx="2" fill="#f2c14e"/>
+<text x="1200" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Apache Kafka</text>
+<text x="1200" y="412" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Eventos de stock (KRaft)</text>
+<line x1="1138" y1="394" x2="1176" y2="394" stroke="#f2c14e" stroke-width="2" marker-end="url(#ay)"/>
+<text x="1180" y="460" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#ec6cb9">SERVICIOS EXTERNOS</text>
+<rect x="1180" y="475" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="475" width="4" height="64" rx="2" fill="#ec6cb9"/>
+<text x="1200" y="503" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Stripe</text>
+<text x="1200" y="525" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Pagos</text>
+<line x1="1138" y1="507" x2="1176" y2="507" stroke="#ec6cb9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ap)"/>
+<rect x="1180" y="551" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="551" width="4" height="64" rx="2" fill="#ec6cb9"/>
+<text x="1200" y="579" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Cloudinary</text>
+<text x="1200" y="601" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Imágenes</text>
+<line x1="1138" y1="583" x2="1176" y2="583" stroke="#ec6cb9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ap)"/>
+<rect x="1180" y="627" width="210" height="64" rx="10" fill="#1a2034" stroke="#2c3550"/>
+<rect x="1180" y="627" width="4" height="64" rx="2" fill="#ec6cb9"/>
+<text x="1200" y="655" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Gmail SMTP</text>
+<text x="1200" y="677" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b8">Correo</text>
+<line x1="1138" y1="659" x2="1176" y2="659" stroke="#ec6cb9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ap)"/>
+<circle cx="66" cy="752" r="6" fill="#7c83f2"/><text x="80" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Cliente y seguridad</text>
+<circle cx="278" cy="752" r="6" fill="#4fcf86"/><text x="292" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Microservicios</text>
+<circle cx="450" cy="752" r="6" fill="#f2c14e"/><text x="464" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Infraestructura</text>
+<circle cx="630" cy="752" r="6" fill="#ec6cb9"/><text x="644" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa3b8">Servicios externos</text>
+<rect x="1130" y="734" width="260" height="34" rx="17" fill="none" stroke="#2c3550"/>
+<text x="1260" y="756" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#9aa3b8">Docker Compose · Kubernetes</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5Y2U2ZDRjMC1hNjIxLTQ5MmMtODA2My0wN2M0M2E4NDQ4ZTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEz55Q+wBvsMsxvYlMvFGesAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNjJkYzVlZC1mNGM5LTQyYTctYThiZC05YmUzYzE1NmQ3ODRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopcL6l78CAOkk3hbazWiA4gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzREdSmjL2ctJh/l8rmcMQeHWufAbZtgv/JKAb4EQc46kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNxUYLu1Zk6FRRZKx9l9SiwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIL4wWImjYXHPXomOii+RZ673oCLpBZxl/A+lcN5tfvuTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTgSZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjljZTZkNGMwLWE2MjEtNDkyYy04MDYzLTA3YzQzYTg0NDhlMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ0YmVlZmQ1LTU2MzAtNGU2ZS04N2IwLTJkZGM0MzE2MTA1ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDNER1KaMvZy0mH+XyuZwxB4da58Btm2C/8koBvgRBzjqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvjqEl73zN4/zzYouB1TPe9jmHjoc/CISvXDW0513USiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggixRvBExO3oUDtl0bV24A+oS7k6K5kfo+p6AzCEa0qEt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHWnoKEMKGHOMKhceoElydFl9Z6zvQvFT8xBUX6cBNpeIGePPFftuNMbfnZU2zzqeH8XFeEVpWsgIvTVtddW6N4=</c2pa:manifest></metadata></svg>
