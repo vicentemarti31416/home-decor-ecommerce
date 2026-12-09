@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: users
+  namespace: store
+spec:
+  selector:
+    app: users
+  ports:
+    - port: 8099
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users
+  namespace: store
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: users
+  template:
+    metadata:
+      labels:
+        app: users
+    spec:
+      containers:
+        - name: users
+          image: vcn/users:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8099
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: SPRING_PROFILES_ACTIVE
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_PASSWORD
+            - name: SPRING_RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_RABBITMQ_USERNAME
+            - name: SPRING_RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_RABBITMQ_PASSWORD
+          startupProbe:
+            tcpSocket:
+              port: 8099
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 8099
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 384Mi
+            limits:
+              memory: 768Mi

@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: payments
+  namespace: store
+spec:
+  selector:
+    app: payments
+  ports:
+    - port: 8097
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  namespace: store
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments
+  template:
+    metadata:
+      labels:
+        app: payments
+    spec:
+      containers:
+        - name: payments
+          image: vcn/payments:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8097
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: SPRING_PROFILES_ACTIVE
+            - name: PAYMENTS_ID
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: PAYMENTS_ID
+            - name: PAYMENTS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: PAYMENTS_SECRET
+            - name: STRIPE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: STRIPE_SECRET_KEY
+            - name: STRIPE_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: STRIPE_WEBHOOK_SECRET
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_PASSWORD
+          startupProbe:
+            tcpSocket:
+              port: 8097
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 8097
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 384Mi
+            limits:
+              memory: 768Mi

@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: products
+  namespace: store
+spec:
+  selector:
+    app: products
+  ports:
+    - port: 8095
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: products
+  namespace: store
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: products
+  template:
+    metadata:
+      labels:
+        app: products
+    spec:
+      containers:
+        - name: products
+          image: vcn/products:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8095
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: SPRING_PROFILES_ACTIVE
+            - name: CLOUDINARY_URL
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: CLOUDINARY_URL
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_PASSWORD
+          startupProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 384Mi
+            limits:
+              memory: 768Mi

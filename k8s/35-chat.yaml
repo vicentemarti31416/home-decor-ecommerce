@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat
+  namespace: store
+spec:
+  selector:
+    app: chat
+  ports:
+    - port: 8111
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat
+  namespace: store
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat
+  template:
+    metadata:
+      labels:
+        app: chat
+    spec:
+      containers:
+        - name: chat
+          image: vcn/chat:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8111
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: SPRING_PROFILES_ACTIVE
+            - name: ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: ADMIN
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_DATASOURCE_PASSWORD
+            - name: SPRING_RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_RABBITMQ_USERNAME
+            - name: SPRING_RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: SPRING_RABBITMQ_PASSWORD
+            - name: PUBLIC_URL
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: PUBLIC_URL
+          startupProbe:
+            tcpSocket:
+              port: 8111
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 8111
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 384Mi
+            limits:
+              memory: 768Mi
