@@ -27,7 +27,7 @@
     <form [formGroup]="ratingForm" class="w-full md:w-2/3 mx-auto my-4">
         <!--Comment-->
         <textarea id="comment" name="comment" formControlName="comment" type="text" rows="4"
-            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" 
             placeholder="Deja aquí tu valoración..." [class.placeholder:text-danger]="submitted() && ratingForm.invalid">
         </textarea>
         <!--Stars-->
