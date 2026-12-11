@@ -27,7 +27,7 @@ spec:
       containers:
         - name: orders
           image: vcn/orders:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 8096
           env:
@@ -57,13 +57,21 @@ spec:
                   name: store-secrets
                   key: SPRING_RABBITMQ_PASSWORD
           startupProbe:
-            tcpSocket:
-              port: 8096
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
             periodSeconds: 5
             failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 10
+            failureThreshold: 3
           readinessProbe:
-            tcpSocket:
-              port: 8096
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
             periodSeconds: 10
           resources:
             requests:

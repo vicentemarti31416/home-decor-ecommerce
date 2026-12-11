@@ -11,6 +11,11 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: http://authorization:9000/oauth2/jwks
+
 urls:
   payments: http://payments:8097
   products: http://products:8095
+
+management:
+  server:
+    port: 8081

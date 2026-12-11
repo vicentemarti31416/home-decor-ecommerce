@@ -9,3 +9,7 @@ urls:
   mail: http://mail:8100
   chat: http://chat:8111
   frontend: ${FRONTEND_URL:http://frontend:80}
+
+management:
+  server:
+    port: 8081

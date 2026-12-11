@@ -44,7 +44,6 @@ import org.springframework.security.oauth2.server.authorization.token.OAuth2Toke
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
-
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
@@ -97,7 +96,13 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/error", "/login", "/products/**", "/orders/**").permitAll()
+                        .requestMatchers(
+                                "/error",
+                                "/login",
+                                "/products/**",
+                                "/orders/**",
+                                "/actuator/health/**",
+                                "/actuator/prometheus").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(formLogin -> formLogin
                         .loginPage("/login")
@@ -109,7 +114,13 @@ public class SecurityConfig {
     WebSecurityCustomizer webSecurityCustomizer() {
         return (web) -> web.debug(false)
                 .ignoring()
-                .requestMatchers("/webjars/**", "/.well-known/**", "/images/**", "/css/**", "/assets/**", "/favicon.ico");
+                .requestMatchers(
+                        "/webjars/**",
+                        "/.well-known/**",
+                        "/images/**",
+                        "/css/**",
+                        "/assets/**",
+                        "/favicon.ico");
     }
 
     @Bean

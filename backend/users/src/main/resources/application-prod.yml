@@ -9,5 +9,10 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: http://authorization:9000/oauth2/jwks
+
 urls:
   products: http://products:8095
+
+management:
+  server:
+    port: 8081

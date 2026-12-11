@@ -36,3 +36,13 @@ admin: ${ADMIN}
 rabbitmq:
   queue:
     users-create_participant: create_participant
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

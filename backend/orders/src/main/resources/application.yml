@@ -37,3 +37,13 @@ rabbitmq:
   queue:
     orders:
       order_confirmation: order_confirmation
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

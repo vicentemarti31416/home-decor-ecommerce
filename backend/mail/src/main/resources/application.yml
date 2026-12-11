@@ -30,3 +30,13 @@ rabbitmq:
     users-enable_account: enable_account
     users-reset_password: reset_password
     users-password_changed: password_changed
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

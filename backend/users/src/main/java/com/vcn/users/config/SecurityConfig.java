@@ -29,8 +29,15 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/users/register", "/users/send-code", "/users/reset-password").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/users/enable").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/users/register",
+                                "/users/send-code",
+                                "/users/reset-password").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/users/enable").permitAll()
+                        .requestMatchers(
+                                "/actuator/health/**",
+                                "/actuator/prometheus").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt

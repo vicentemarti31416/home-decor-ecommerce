@@ -27,7 +27,7 @@ spec:
       containers:
         - name: payments
           image: vcn/payments:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 8097
           env:
@@ -67,13 +67,21 @@ spec:
                   name: store-secrets
                   key: SPRING_DATASOURCE_PASSWORD
           startupProbe:
-            tcpSocket:
-              port: 8097
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
             periodSeconds: 5
             failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 10
+            failureThreshold: 3
           readinessProbe:
-            tcpSocket:
-              port: 8097
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
             periodSeconds: 10
           resources:
             requests:

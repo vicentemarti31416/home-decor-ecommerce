@@ -27,7 +27,7 @@ spec:
       containers:
         - name: authorization
           image: vcn/authorization:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 9000
           env:
@@ -72,13 +72,21 @@ spec:
                   name: store-secrets
                   key: PUBLIC_URL
           startupProbe:
-            tcpSocket:
-              port: 9000
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
             periodSeconds: 5
             failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 10
+            failureThreshold: 3
           readinessProbe:
-            tcpSocket:
-              port: 9000
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
             periodSeconds: 10
           resources:
             requests:

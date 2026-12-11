@@ -108,3 +108,13 @@ spring:
             jwk-set-uri: ${urls.auth-server}/oauth2/jwks
             user-info-uri: ${urls.auth-server}/userinfo
             user-name-attribute: sub
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

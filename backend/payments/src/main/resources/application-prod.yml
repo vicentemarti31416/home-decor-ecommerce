@@ -10,5 +10,10 @@ spring:
         provider:
           payments-service:
             token-uri: http://authorization:9000/oauth2/token
+
 urls:
   orders: http://orders:8096
+
+management:
+  server:
+    port: 8081
