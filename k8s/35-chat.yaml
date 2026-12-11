@@ -3,11 +3,16 @@ kind: Service
 metadata:
   name: chat
   namespace: store
+  labels:
+    monitoring: spring
 spec:
   selector:
     app: chat
   ports:
-    - port: 8111
+    - name: http
+      port: 8111
+    - name: management
+      port: 8081
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -181,6 +181,18 @@ Probado con el Kubernetes de Docker Desktop. Los manifiestos usan las mismas im�
    kubectl port-forward svc/authorization 9000:9000
    ```
 
+### Monitorización (Prometheus + Grafana)
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
+kubectl apply -f k8s/70-servicemonitor.yaml -f k8s/71-prometheusrule.yaml
+kubectl port-forward svc/monitoring-grafana 3000:80 -n monitoring
+```
+
+Dashboard recomendado: **JVM (Micrometer)**, ID 4701. Al importarlo, añade una variable de tipo *Data source* llamada `DS_PROMETHEUS`.
+
 Qué incluyen los manifiestos:
 
 - **Deployments** para los microservicios, el frontend, RabbitMQ y Kafka.

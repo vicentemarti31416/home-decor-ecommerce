@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: store-alerts
+  namespace: store
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: store-memory
+      rules:
+        - alert: ContainerMemoryNearLimit
+          expr: |
+            max by (namespace, pod, container) (container_memory_working_set_bytes{namespace="store", container!=""})
+            /
+            max by (namespace, pod, container) (kube_pod_container_resource_limits{namespace="store", resource="memory"})
+            > 0.85
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.pod }} usa más del 85 % de su límite de memoria"
+            description: "El contenedor {{ $labels.container }} está al {{ $value | humanizePercentage }} de su límite. Riesgo de OOMKilled."

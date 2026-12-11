@@ -3,11 +3,16 @@ kind: Service
 metadata:
   name: users
   namespace: store
+  labels:
+    monitoring: spring
 spec:
   selector:
     app: users
   ports:
-    - port: 8099
+    - name: http
+      port: 8099
+    - name: management
+      port: 8081
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -15,7 +20,6 @@ metadata:
   name: users
   namespace: store
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: users
@@ -75,6 +79,33 @@ spec:
             periodSeconds: 10
           resources:
             requests:
-              memory: 384Mi
+              cpu: 250m
+              memory: 512Mi
             limits:
-              memory: 768Mi
+              memory: 1Gi
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: users
+  namespace: store
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: users
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
+    scaleDown:
+      stabilizationWindowSeconds: 300
