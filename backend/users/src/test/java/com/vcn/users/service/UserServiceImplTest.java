@@ -149,7 +149,7 @@ class UserServiceImplTest {
     void enableEmail_withValidToken_setsEnabledSavesAndDeletesToken() {
         // Creamos el token y el user porque no se crean dentro de la función a testear
         SecurityToken securityToken = new SecurityToken(UUID.randomUUID(), "vicente@gmail.com", "token");
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         // Los recuperamos con when para tener su referencia
         when(securityTokenRepository.findByToken("token")).thenReturn(Optional.of(securityToken));
         when(userRepository.findById("vicente@gmail.com")).thenReturn(Optional.of(user));
@@ -172,7 +172,7 @@ class UserServiceImplTest {
                 "46156",
                 "1717525"
         );
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
         when(userRepository.save(user)).thenReturn(user);
         userService.saveShipmentDetails(shipmentDetailsRequest, getToken("vicente@gmail.com"));
@@ -185,7 +185,7 @@ class UserServiceImplTest {
 
     @Test
     void addFavorite_withExistingProduct_addsProductIdToCustomer() {
-        User user = getUser("vicente@mail.com");
+        User user = user("vicente@mail.com");
         when(userRepository.findByUsername("vicente@mail.com")).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
         userService.addFavorite(5L, getToken("vicente@mail.com"));
@@ -205,7 +205,7 @@ class UserServiceImplTest {
 
     @Test
     void deleteFavorite_existingFavorite_removesItFromCustomer() {
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
         when(userRepository.save(user)).thenReturn(user);
         user.getCustomer().getFavoriteIds().add(1L);
@@ -216,7 +216,7 @@ class UserServiceImplTest {
 
     @Test
     void deleteFavorite_nonExistingFavorite_throwsNotFound() {
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         user.getCustomer().getFavoriteIds().add(1L);
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
         assertThatThrownBy(() -> userService
@@ -228,7 +228,7 @@ class UserServiceImplTest {
 
     @Test
     void me_userRegistered_toCostumerResponse() {
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         user.getCustomer().setName("Vicente");
         user.getCustomer().setCity("Murcia");
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
@@ -249,7 +249,7 @@ class UserServiceImplTest {
     @Test
     void resetPassword_withValidData_savesPasswordAndSendsEmail() {
         SecurityToken securityToken = new SecurityToken(UUID.randomUUID(), "vicente@gmail.com", "token");
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         when(securityTokenRepository.findByToken("token")).thenReturn(Optional.of(securityToken));
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.encode("new-password")).thenReturn("encoded-password");
@@ -259,7 +259,7 @@ class UserServiceImplTest {
 
     @Test
     void getCustomerName_withValidUsername_returnsCustomerName() {
-        User user = getUser("vicente@gmail.com");
+        User user = user("vicente@gmail.com");
         user.getCustomer().setName("Vicente");
         when(userRepository.findByUsername("vicente@gmail.com")).thenReturn(Optional.of(user));
         String username = userService.getCustomerName("vicente@gmail.com");
@@ -283,7 +283,7 @@ class UserServiceImplTest {
         return new RegisterRequest(username, "1234", "Vicente", "Martí", roles);
     }
 
-    private User getUser(String username) {
+    private User user(String username) {
         Customer customer = new Customer();
         customer.setEmail(username);
         User user = new User();

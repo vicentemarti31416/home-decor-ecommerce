@@ -25,16 +25,17 @@ public class User {
     private String id;
 
     @Column(nullable = false, unique = true, updatable = false)
-    @EqualsAndHashCode.Include
     private String username;
 
     @Column(nullable = false)
+    @ToString.Exclude
     private String password;
 
     @Column(nullable = false)
     private boolean enabled;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JsonManagedReference
     private List<Authority> authorities = new ArrayList<>();
 

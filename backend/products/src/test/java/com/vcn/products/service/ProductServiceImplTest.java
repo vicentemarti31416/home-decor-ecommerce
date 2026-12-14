@@ -11,7 +11,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.security.core.parameters.P;
 import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.math.BigDecimal;
@@ -39,7 +38,7 @@ public class ProductServiceImplTest {
     void findAllProductResponseById_withValidData_returnsProductResponseList() {
         List<Long> ids = List.of(1L, 3L);
         List<Product> products = List.of(getProduct(1L), getProduct(3L));
-        when(productRepository.findByIdIn(ids)).thenReturn(Optional.of(products));
+        when(productRepository.findByIdIn(ids)).thenReturn(products);
         List<ProductResponse> productList = productService.findAllProductResponseById(ids);
         assertThat(productList).hasSize(2);
         assertThat(productList.getFirst().price()).isEqualTo(19.99);

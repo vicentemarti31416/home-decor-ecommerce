@@ -20,12 +20,16 @@ public class Item {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
     private Long id;
-    @EqualsAndHashCode.Include
+
     private Long productId;
+
     private BigDecimal unitPrice;
+
     private Long quantity;
-    @ManyToOne
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id")
+    @ToString.Exclude
     @JsonBackReference
     private Order order;
 }

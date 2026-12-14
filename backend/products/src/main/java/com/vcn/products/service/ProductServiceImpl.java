@@ -34,7 +34,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> findAll() {
-        return productRepository.findAll();
+        List<Product> products = productRepository.findAll();
+        if (products.isEmpty()) throw new NotFoundException("Producto no encontrado");
+        return products;
     }
 
     @Override
@@ -46,17 +48,16 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<Product> findAllById(List<Long> ids) {
-        return productRepository
-                .findByIdIn(ids)
-                .orElseThrow(() -> new NotFoundException("Listado de productos no encontrado"));
+        List<Product> products = productRepository.findByIdIn(ids);
+        if (products.isEmpty()) throw  new NotFoundException("Listado de productos no encontrado");
+        return products;
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> findAllProductResponseById(List<Long> ids) {
-        List<Product> products = productRepository
-                .findByIdIn(ids)
-                .orElseThrow(() -> new NotFoundException("Listado de productos no encontrado"));
+        List<Product> products = productRepository.findByIdIn(ids);
+        if (products.isEmpty()) throw new NotFoundException("Listado de productos no encontrado");
         return products
                 .stream()
                 .map(product -> {

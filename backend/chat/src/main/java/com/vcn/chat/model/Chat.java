@@ -15,7 +15,7 @@ import java.util.Set;
 @Setter
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@ToString(onlyExplicitlyIncluded = true)
+@ToString
 @Entity
 @Table(name = "chats")
 public class Chat {
@@ -23,14 +23,17 @@ public class Chat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
-    @ToString.Include
     private Long id;
+
     @Enumerated(EnumType.STRING)
     private ChatRoomType chatRoomType;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant created;
-    @ManyToMany(mappedBy = "chats")
+
+    @ManyToMany(mappedBy = "chats", fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JsonManagedReference
     @Builder.Default
     private Set<Participant> participants = new HashSet<>();

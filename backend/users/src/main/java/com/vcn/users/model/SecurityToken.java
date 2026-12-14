@@ -19,7 +19,7 @@ public class SecurityToken {
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
     private UUID id;
-    @EqualsAndHashCode.Include
     private String userId;
+    @ToString.Exclude
     private String token;
 }

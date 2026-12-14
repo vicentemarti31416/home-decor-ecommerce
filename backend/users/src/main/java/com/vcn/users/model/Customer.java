@@ -38,9 +38,9 @@ public class Customer {
     @Column(name = "product_id")
     private Set<Long> favoriteIds = new HashSet<>();
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @ToString.Exclude
     @JsonBackReference
-    @EqualsAndHashCode.Include
     private User user;
 }

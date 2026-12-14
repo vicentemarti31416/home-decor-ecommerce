@@ -18,14 +18,16 @@ public class Photo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
     private Long id;
+
     @Column(nullable = false, unique = true)
-    @EqualsAndHashCode.Include
     private String url;
+
     @Column(nullable = false, unique = true)
-    @EqualsAndHashCode.Include
     private String publicId;
-    @ManyToOne
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
+    @ToString.Exclude
     @JsonBackReference
     private Product product;
 }

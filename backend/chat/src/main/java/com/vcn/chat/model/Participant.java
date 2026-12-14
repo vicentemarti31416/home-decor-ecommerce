@@ -15,7 +15,7 @@ import java.util.Set;
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@ToString(onlyExplicitlyIncluded = true)
+@ToString
 @Entity
 @Table(name = "participants")
 public class Participant {
@@ -23,21 +23,24 @@ public class Participant {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
-    @ToString.Include
     private String id;
-    @ToString.Include
-    String username;
-    @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, orphanRemoval = true)
+
+    private String username;
+
+    @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JsonManagedReference
     private List<Message> messages = new ArrayList<>();
-    @ToString.Include
+
     private String photo;
-    @ManyToMany
+
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "chat_participants",
             joinColumns = @JoinColumn(name = "participant_id"),
             inverseJoinColumns = @JoinColumn(name = "chat_id")
     )
+    @ToString.Exclude
     @JsonBackReference
     private Set<Chat> chats = new HashSet<>();
 }

@@ -12,8 +12,8 @@ import java.time.Instant;
 @AllArgsConstructor
 @Getter
 @Setter
-@ToString(onlyExplicitlyIncluded = true)
-@EqualsAndHashCode
+@ToString
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Builder
 @Entity
 @Table(name = "messages")
@@ -21,20 +21,27 @@ public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
     private Long id;
-    @ManyToOne
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "participant_id")
+    @ToString.Exclude
     @JsonBackReference
     private Participant sender;
-    @ToString.Include
+
     private String message;
-    @ManyToOne
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "chat_id")
+    @ToString.Exclude
     @JsonIgnore
     private Chat chat;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant created;
+
     @Enumerated(EnumType.STRING)
     private MessageType messageType;
 }

@@ -23,9 +23,9 @@ public class Authority {
     @Column(name = "authority", nullable = false)
     private Role role;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @ToString.Exclude
     @JsonBackReference
-    @EqualsAndHashCode.Include
     private User user;
 }

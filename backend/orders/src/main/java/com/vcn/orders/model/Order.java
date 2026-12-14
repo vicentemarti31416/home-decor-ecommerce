@@ -24,18 +24,24 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.UUID)
     @EqualsAndHashCode.Include
     private String id;
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JsonManagedReference
     private List<Item> items;
+
     @Column(scale = 2)
     private BigDecimal amount = BigDecimal.ZERO;
+
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
+
     @CreationTimestamp
-    @EqualsAndHashCode.Include
     private Instant createdDate;
+
     @UpdateTimestamp
     private Instant updatedDate;
+
     @Column(nullable = false, updatable = false)
     private String username;
 }

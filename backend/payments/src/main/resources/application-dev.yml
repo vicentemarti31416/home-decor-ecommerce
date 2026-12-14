@@ -12,3 +12,7 @@ spring:
             token-uri: http://localhost:9000/oauth2/token
 urls:
   orders: http://localhost:8096
+
+logging:
+  level:
+    org.springframework.web: debug

@@ -46,9 +46,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> findAllByUsername(String username) {
-        return orderRepository
-                .findAllByUsername(username)
-                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+        List<Order> orders = orderRepository.findAllByUsername(username);
+        if (orders.isEmpty()) throw new NotFoundException("Pedidos no encontrados");
+        return orders;
     }
 
     @Override

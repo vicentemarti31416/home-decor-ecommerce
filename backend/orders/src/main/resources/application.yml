@@ -18,6 +18,7 @@ spring:
       ddl-auto: validate
     properties:
       hibernate:
+        default_batch_fetch_size: 50
         dialect:
           version: 10.11
   session:
