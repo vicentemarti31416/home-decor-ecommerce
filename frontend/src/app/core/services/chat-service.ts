@@ -12,7 +12,7 @@ import { CustomerStateService } from './customer-state-service';
 })
 export class ChatService {
 
-  private url = 'http://127.0.0.1:8090';
+  private url = '';
   chatId = signal(0);
   private stompClient: any;
   messages = signal<Message[]>([]);
@@ -59,7 +59,7 @@ export class ChatService {
    * Envía el primer frame STOMP: CONNECT con versión aceptada y heartbeats. El servidor responde CONNECTED
    */
   initConnenctionSocket() {
-    const urlSocket = 'http://127.0.0.1:8090/ws';
+    const urlSocket = '/ws';
     const socket = new SockJS(urlSocket); // (1) 
     this.stompClient = Stomp.over(socket); // (2)
     this.stompClient.connect({}, () => { // (3)

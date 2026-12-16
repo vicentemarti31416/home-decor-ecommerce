@@ -19,7 +19,7 @@ import { Chat } from '../../layout/chat/chat';
 export class Payment implements OnInit {
 
   ngOnInit(): void {
-    if(!this.clientSecret()) this.router.navigate(['/cart']); 
+    if (!this.clientSecret()) this.router.navigate(['/cart']);
   }
 
   router = inject(Router);
@@ -91,7 +91,7 @@ export class Payment implements OnInit {
     this.stripe.confirmPayment({
       elements: this.paymentElement.elements,
       confirmParams: {
-        return_url: 'http://127.0.0.1:8090/success'
+        return_url: `${window.location.origin}/success`
       },
       redirect: 'if_required'
     }).subscribe({

@@ -25,7 +25,6 @@ public class RestClientConfig {
         oauth.setClientRegistrationIdResolver(request -> "payments-service");
 
         return builder
-                .baseUrl("http://localhost:8096")
                 .requestInterceptor(oauth)
                 .build();
     }

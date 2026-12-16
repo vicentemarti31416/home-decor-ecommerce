@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - storageclass.yaml
+  - gateway.yaml
+images:
+  - name: vcn/authorization
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/authorization
+    newTag: latest
+  - name: vcn/users
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/users
+    newTag: latest
+  - name: vcn/products
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/products
+    newTag: latest
+  - name: vcn/orders
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/orders
+    newTag: latest
+  - name: vcn/payments
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/payments
+    newTag: latest
+  - name: vcn/mail
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/mail
+    newTag: latest
+  - name: vcn/chat
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/chat
+    newTag: latest
+  - name: vcn/gateway
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/gateway
+    newTag: latest
+  - name: vcn/frontend
+    newName: 837780418948.dkr.ecr.eu-north-1.amazonaws.com/store/frontend
+    newTag: latest

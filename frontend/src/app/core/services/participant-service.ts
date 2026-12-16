@@ -12,7 +12,7 @@ export class ParticipantService {
 
   constructor(private httpClient: HttpClient) { }
 
-  private url: string = 'http://127.0.0.1:8090/api';
+  private url: string = '/api';
 
   public getParticipants() {
     this.httpClient.get<Participant[]>(`${this.url}/participants`).subscribe(participants => {

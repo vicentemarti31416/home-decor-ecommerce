@@ -1,0 +1,39 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: store
+  region: eu-north-1
+  version: "1.37"
+
+vpc:
+  nat:
+    gateway: Single
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: eks-pod-identity-agent
+  - name: aws-ebs-csi-driver
+  - name: metrics-server
+
+addonsConfig:
+  autoApplyPodIdentityAssociations: true
+
+iam:
+  podIdentityAssociations:
+    - namespace: kube-system
+      serviceAccountName: aws-load-balancer-controller
+      createServiceAccount: true
+      permissionPolicyARNs:
+        - arn:aws:iam::837780418948:policy/AWSLoadBalancerControllerIAMPolicy
+
+managedNodeGroups:
+  - name: ng-1
+    instanceType: t3.large
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 3
+    volumeSize: 30
+    privateNetworking: true
