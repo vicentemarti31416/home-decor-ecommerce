@@ -17,6 +17,7 @@ export class Dateselector implements AfterViewInit {
   $datepickerEl: HTMLInputElement;
   httpClient = inject(HttpClient);
   dates = signal<string[]>([]);
+  showHint = signal<boolean>(true);
 
   ngAfterViewInit(): void {
 

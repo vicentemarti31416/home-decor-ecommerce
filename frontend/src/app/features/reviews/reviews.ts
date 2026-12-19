@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { RatingResponse } from '../../shared/models/RatingResponse';
@@ -6,6 +6,7 @@ import { CurrencyPipe, DecimalPipe, NgClass } from '@angular/common';
 import { ProductStateService } from '../../core/services/product-state-service';
 import { Chat } from '../../layout/chat/chat';
 import { Page } from '../../shared/models/Page';
+import { Paginator } from '../../layout/paginator/paginator';
 
 @Component({
   selector: 'app-reviews',
@@ -13,12 +14,13 @@ import { Page } from '../../shared/models/Page';
     CurrencyPipe,
     DecimalPipe,
     NgClass,
-    Chat
+    Chat,
+    Paginator
   ],
   templateUrl: './reviews.html',
   styleUrl: './reviews.css',
 })
-export class Reviews implements OnInit {
+export class Reviews {
 
   productState = inject(ProductStateService);
   route = inject(ActivatedRoute);
@@ -26,15 +28,18 @@ export class Reviews implements OnInit {
   httpClient = inject(HttpClient);
 
   product = this.productState.product;
+
+  paginator = viewChild(Paginator);
+
   ratingResponses = signal<RatingResponse[]>([]);
   selectedStars = signal<number | null>(null);
 
-  numberOfPage = signal<number | null>(0);
-  totalPages = signal<number | null>(null);
-  range = signal<number[]>([]);
-  totalElements: number;
-  min: number;
-  max: number;
+  constructor() {
+    effect(() => {
+      this.paginator()?.pageable()?.page;
+      this.getReviews();
+    })
+  }
 
   /**
    * Se usa computed porque stars deriva de ratings, no es un estado propio
@@ -94,10 +99,6 @@ export class Reviews implements OnInit {
       ))
   });
 
-  ngOnInit(): void {
-    this.getReviews(0, 5);
-  }
-
   /**
    * Sirve para buscar únicamente las reseñas de una determinada cantidad de estrellas (5, 4, 3...)
    * Si se clica dos veces sobre la misma barra de estadísticas se resetea a null y la búsqueda pasa a ser de todo tipo de stars 
@@ -105,7 +106,7 @@ export class Reviews implements OnInit {
    */
   setSelectedStars(selectedStars: number) {
     selectedStars === this.selectedStars() ? this.selectedStars.set(null) : this.selectedStars.set(selectedStars);
-    this.getReviews(0, 5);
+    this.paginator()?.findItems(0);
   }
 
   /**
@@ -113,87 +114,23 @@ export class Reviews implements OnInit {
    * Sirve tanto para filtrar por número de estrellas como para buscarlas sin filtrar
    * El parámetro stars sólo se añade cuando hemos seleccionado filtrarlas
    */
-  getReviews(page: number, size: number) {
-    const pageCalculated = this.calculateLimits(page);
+  getReviews() {
     let params = new HttpParams()
-      .set('page', pageCalculated)
-      .set('size', size);
+      .set('page', this.paginator()?.calculatedPage())
+      .set('size', 5);
     if (this.selectedStars()) params = params.set('stars', this.selectedStars());
     this.httpClient.get<Page<RatingResponse>>(`/api/ratings/reviews-filtered/${this.product()?.id}`, { params }).subscribe(response => {
       this.assignData(response);
-      this.calculateElementsRange();
-      this.calculatePageRange();
+      this.paginator()?.calculateElementsRange();
+      this.paginator()?.calculatePageRange();
     })
-  }
-
-  /**
-   * Setea en el signal numberOfPage el número de página actual de las reseñas
-   * Math.max devuelve el valor máximo, y Math.min el mínimo, es decir, en caso de que se indique un número menor que 0
-   * o mayor que el número máximo de páginas siempre devolverá un número entre 0 y el número máximo de páginas
-   * para no pedir una página que no existe
-   */
-  calculateLimits(page: number): number {
-    page = Math.max(0, Math.min(page, this.totalPages() - 1));
-    this.numberOfPage.set(page);
-    return page;
   }
 
   assignData(response: Page<RatingResponse>) {
     this.ratingResponses.set(response.content);
-    this.numberOfPage.set(response.number);
-    this.totalPages.set(response.totalPages);
-    this.totalElements = response.totalElements;
-  }
-
-  /**
-   * Calcula los rangos del número de elementos mostrados en la tabla donde dice "Mostrando... elementos de..."
-   * Ej: Si hay 10 elementos, estamos en la primera página y se muestran 5 elementos por página mostrará
-   * "Mostrando 1-5 elementos de 10" (min, max, totalElements)
-   */
-  calculateElementsRange() {
-    this.min = this.totalElements === 0 ? 0 : this.numberOfPage() * 5 + 1;
-    (this.numberOfPage() + 1) * 5 > this.totalElements
-      ? (this.max = this.totalElements)
-      : (this.max = (this.numberOfPage() + 1) * 5);
-  }
-
-  /**
-   * Calcula los números que se mostrarán en los botones del paginador para mostrar los números de página 
-   * El primer if es por si hay 5 páginas o menos, que es el máximo de botones que se mostrarán.
-   * Evita que se muestren botones de páginas que no existen
-   * El primer else if es para cuando se han seleccionado las primeras páginas
-   * El segundo else if es para cuando se ha seleccionado una de las últimas páginas
-   * El último, el else, es para cuando se haya elegido una página intermedia
-   */
-  calculatePageRange() {
-    if (this.totalPages() <= 5) {
-      this.range.set(Array.from({ length: this.totalPages() }, (_, i) => i + 1));
-    } else if (
-      this.numberOfPage() == 0
-      || this.numberOfPage() == 1
-      || this.numberOfPage() == 2) {
-      this.range.set([1, 2, 3, 4, 5]);
-    } else if (
-      this.numberOfPage() == this.totalPages() - 1
-      || this.numberOfPage() == this.totalPages() - 2
-      || this.numberOfPage() == this.totalPages() - 3
-    ) {
-      this.range.set([
-        this.totalPages() - 4,
-        this.totalPages() - 3,
-        this.totalPages() - 2,
-        this.totalPages() - 1,
-        this.totalPages(),
-      ]);
-    } else {
-      this.range.set([
-        this.numberOfPage() - 1,
-        this.numberOfPage(),
-        this.numberOfPage() + 1,
-        this.numberOfPage() + 2,
-        this.numberOfPage() + 3,
-      ]);
-    }
+    this.paginator()?.numberOfPage.set(response.number);
+    this.paginator()?.totalPages.set(response.totalPages);
+    this.paginator()?.totalElements.set(response.totalElements);
   }
 
   goToDetail(productId: number) {

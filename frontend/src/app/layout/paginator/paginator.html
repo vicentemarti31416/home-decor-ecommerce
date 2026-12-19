@@ -1,0 +1,48 @@
+    <!-- PAGINATOR-->
+    <nav class="w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-3"
+        aria-label="Table navigation">
+        @if (showHint()) {
+        <span id="hint" class="text-sm font-normal text-gray-500 text-center md:text-left">Mostrando
+            <span class="font-semibold text-gray-900">{{min}}-{{max}}</span>
+            elementos de <span class="font-semibold text-gray-900">{{
+                totalElements() }}</span></span>
+        }
+        <ul class="inline-flex items-center max-w-full -space-x-px rtl:space-x-reverse text-sm h-8 overflow-hidden">
+            <li>
+                <a (click)="findItems(0)"
+                    class="flex items-center justify-center px-2.5 md:px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
+                    <img class="size-5" src="icons/first_page.png" alt>
+                </a>
+            </li>
+            <li>
+                <a (click)="findItems((numberOfPage() - 1))"
+                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
+                    <img class="size-5" src="icons/arrow_left.png" alt>
+                </a>
+            </li>
+
+            @for (item of range(); track $index) {
+            <li>
+                <a (click)="findItems(item - 1)" [ngClass]="item === numberOfPage() + 1
+                    ? 'text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100'
+                    : 'bg-white text-gray-500 hover:bg-gray-100 hover:text-gray-700'"
+                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight border border-gray-300 cursor-pointer">
+                    {{ item }}
+                </a>
+            </li>
+            }
+
+            <li>
+                <a (click)="findItems((numberOfPage() + 1))"
+                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
+                    <img class="size-5" src="icons/arrow_right.png" alt>
+                </a>
+            </li>
+            <li>
+                <a (click)="findItems((totalPages() - 1))"
+                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
+                    <img class="size-5" src="icons/last_page.png" alt>
+                </a>
+            </li>
+        </ul>
+    </nav>

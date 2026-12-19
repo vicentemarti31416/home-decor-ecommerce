@@ -6,45 +6,7 @@
         <app-dateselector></app-dateselector>
 
         @if (totalElements() !== 0) {
-        <!-- PAGINATOR-->
-        <ul class="inline-flex max-w-full overflow-x-auto -space-x-px rtl:space-x-reverse text-sm h-8">
-            <li>
-                <a (click)="findOrders(0, 5)"
-                    class="flex items-center justify-center px-2.5 md:px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
-                    <img class="size-5" src="icons/first_page.png" alt>
-                </a>
-            </li>
-            <li>
-                <a (click)="findOrders((numberOfPage() - 1), 5)"
-                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
-                    <img class="size-5" src="icons/arrow_left.png" alt>
-                </a>
-            </li>
-
-            @for (item of range(); track $index) {
-            <li>
-                <a (click)="findOrders(item - 1, 5)" [ngClass]="item === numberOfPage() + 1
-                    ? 'text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100'
-                    : 'bg-white text-gray-500 hover:bg-gray-100 hover:text-gray-700'"
-                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight border border-gray-300 cursor-pointer">
-                    {{ item }}
-                </a>
-            </li>
-            }
-
-            <li>
-                <a (click)="findOrders((numberOfPage() + 1), 5)"
-                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
-                    <img class="size-5" src="icons/arrow_right.png" alt>
-                </a>
-            </li>
-            <li>
-                <a (click)="findOrders((totalPages() - 1), 5)"
-                    class="flex items-center justify-center px-2.5 md:px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 cursor-pointer">
-                    <img class="size-5" src="icons/last_page.png" alt>
-                </a>
-            </li>
-        </ul>
+            <app-paginator></app-paginator>
         }
     </div>
 
